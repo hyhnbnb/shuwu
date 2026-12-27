@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "gutendex",
+  "name": "Gutendex · 古登堡公版书",
+  "version": "1.0.0",
+  "group": "示例",
+  "enabled": false,
+  "lang": "en",
+  "description": "Project Gutenberg（古登堡计划）公版电子书 API，英文书为主。没有目录，按“整本单章”下载纯文本全文。需要能够访问 gutendex.com 的网络环境（国内可能超时，建议在设置里配置代理后再启用）。",
+  "baseUrl": "https://gutendex.com",
+  "testKeyword": "alice",
+  "updateUrl": "",
+  "request": {
+    "headers": {"User-Agent": "ShuWu/1.0"},
+    "timeout": 30,
+    "retries": 1,
+    "delay": 0.5,
+    "encoding": "auto"
+  },
+  "search": {
+    "url": "/books?search={{key|url}}",
+    "method": "GET",
+    "body": "",
+    "list": "@json:$.results[*]",
+    "fields": {
+      "name": "@json:$.title",
+      "author": "@json:$.authors[0].name",
+      "bookUrl": "tpl:/books/{{@json:$.id}}",
+      "coverUrl": "@json:$.formats['image/jpeg']",
+      "intro": "@json:$.subjects[0]"
+    }
+  },
+  "detail": {
+    "url": "{{bookUrl}}",
+    "fields": {
+      "name": "@json:$.title",
+      "author": "@json:$.authors[0].name",
+      "coverUrl": "@json:$.formats['image/jpeg']",
+      "intro": "@json:$.subjects[0]",
+      "lastChapter": "@json:$.subjects[0]",
+      "contentUrl": "@json:$.formats['text/plain; charset=utf-8'] || @json:$.formats['text/plain; charset=us-ascii'] || @json:$.formats['text/plain']"
+    }
+  },
+  "toc": {
+    "url": "",
+    "list": "",
+    "fields": {"title": "", "url": ""}
+  },
+  "content": {
+    "url": "{{chapterUrl}}",
+    "content": "@raw"
+  }
+}

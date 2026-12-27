@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "fanqie-mobile",
+  "name": "番茄小说·手机版",
+  "version": "1.0.0",
+  "group": "内置书源",
+  "enabled": true,
+  "lang": "zh",
+  "description": "番茄小说·手机版（App 手机书库搜索 + 一键下载）。\n搜索走番茄 App 手机版接口（内置引擎 searchMode=app），返回分类、字数、在读人数、评分与完整简介，自动过滤有声书；\n正文仍由内置番茄引擎走 App 网关签名解密。详情/目录保留网页公开 JSON 声明式规则。\n在「番茄找书」页可用关键词、书籍 ID、链接或 App 分享短链找书，一键下载整本（未登录自动跳过付费章节）。\n仅供个人阅读学习使用，请遵守番茄小说用户协议。",
+  "baseUrl": "https://fanqienovel.com",
+  "testKeyword": "十日终焉",
+  "updateUrl": "",
+  "engine": "fanqie",
+  "request": {
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Accept": "application/json, text/plain, */*",
+      "Accept-Language": "zh-CN,zh;q=0.9",
+      "Referer": "https://fanqienovel.com/",
+      "Origin": "https://fanqienovel.com",
+      "Content-Type": "application/json"
+    },
+    "timeout": 15,
+    "retries": 2,
+    "delay": 0.3,
+    "encoding": "utf-8"
+  },
+  "search": {
+    "url": "/api/author/search/search_book/v1?filter=127%2C127%2C127%2C127&page_count=10&page_index={{page-1}}&query_type=0&query_word={{key}}",
+    "method": "POST",
+    "body": "{}",
+    "list": "@json:$.data.search_book_data_list[*]",
+    "fields": {
+      "name": "@json:$.book_name",
+      "author": "@json:$.author",
+      "bookUrl": "tpl:https://fanqienovel.com/page/{{@json:$.book_id}}",
+      "coverUrl": "tpl:https://p6-novel.byteimg.com/origin/{{@json:$.thumb_uri}}",
+      "intro": "@json:$.book_abstract",
+      "latest": "@json:$.last_chapter_title",
+      "bookId": "@json:$.book_id",
+      "status": "@json:$.creation_status##^0$##已完结##^1$##连载中",
+      "wordCount": "@json:$.word_count"
+    }
+  },
+  "detail": {
+    "url": "https://fanqienovel.com/api/book/info?bookId={{bookId}}",
+    "fields": {
+      "name": "@json:$.data.bookName",
+      "author": "@json:$.data.author",
+      "coverUrl": "tpl:https://p6-novel.byteimg.com/origin/{{@json:$.data.sourceUri}}",
+      "intro": "@json:$.data.abstract",
+      "status": "@json:$.data.creationStatus##^0$##已完结##^1$##连载中",
+      "wordCount": "@json:$.data.wordNumber",
+      "lastChapter": "@json:$.data.lastChapterTitle"
+    }
+  },
+  "toc": {
+    "url": "https://fanqienovel.com/api/reader/directory/detail?bookId={{bookId}}",
+    "list": "@json:$.data.chapterListWithVolume[*][*]",
+    "fields": {
+      "title": "@json:$.title",
+      "url": "tpl:https://fanqienovel.com/reader/{{@json:$.itemId}}?bookId={{bookId}}"
+    }
+  },
+  "content": {
+    "url": "",
+    "content": "@raw"
+  },
+  "searchMode": "app"
+}

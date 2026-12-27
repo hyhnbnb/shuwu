@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# 打包产物与构建缓存
+build/
+dist/
+.gradle/
+
+# 本地环境与私密文件（绝不提交签名密钥库、数据库与登录凭据）
+local.properties
+*.keystore
+*.jks
+*.db
+*.db-wal
+*.db-shm
+*.apk
+fanqie/
+account.json

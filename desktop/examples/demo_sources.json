@@ -1,0 +1,119 @@
+[
+  {
+    "schema": 1,
+    "id": "demo-json",
+    "name": "演示书源 · JSON 接口",
+    "version": "1.0.0",
+    "group": "演示",
+    "enabled": true,
+    "lang": "zh",
+    "description": "本地演示服务器（tools/demo_server.py）的 JSON 接口书源。在「书源」页点击「启动演示服务」后即可搜索《星海拾遗》《山城旧事》《量子花园》。",
+    "baseUrl": "http://127.0.0.1:8765",
+    "testKeyword": "星海",
+    "updateUrl": "",
+    "request": {
+      "headers": {"User-Agent": "ShuWu/1.0"},
+      "timeout": 8,
+      "retries": 2,
+      "delay": 0.05,
+      "encoding": "auto"
+    },
+    "search": {
+      "url": "/api/search?q={{key|url}}&page={{page}}",
+      "method": "GET",
+      "body": "",
+      "list": "@json:$.books[*]",
+      "fields": {
+        "name": "@json:$.title",
+        "author": "@json:$.author",
+        "bookUrl": "tpl:/api/book/{{@json:$.id}}",
+        "coverUrl": "@json:$.cover",
+        "intro": "@json:$.intro",
+        "latest": "@json:$.latestChapter"
+      }
+    },
+    "detail": {
+      "url": "{{bookUrl}}",
+      "fields": {
+        "name": "@json:$.title",
+        "author": "@json:$.author",
+        "coverUrl": "@json:$.cover",
+        "intro": "@json:$.intro",
+        "status": "@json:$.status",
+        "wordCount": "@json:$.words",
+        "lastChapter": "@json:$.latestChapter"
+      }
+    },
+    "toc": {
+      "url": "{{bookUrl}}",
+      "list": "@json:$.chapters[*]",
+      "fields": {
+        "title": "@json:$.title",
+        "url": "@json:$.url"
+      }
+    },
+    "content": {
+      "url": "{{chapterUrl}}",
+      "content": "@json:$.content"
+    }
+  },
+  {
+    "schema": 1,
+    "id": "demo-html",
+    "name": "演示书源 · HTML 站点",
+    "version": "1.0.0",
+    "group": "演示",
+    "enabled": true,
+    "lang": "zh",
+    "description": "本地演示服务器的 HTML 站点书源，用 CSS 选择器依次解析搜索页、详情页、独立目录页与正文页，并演示 ## 正则后处理。",
+    "baseUrl": "http://127.0.0.1:8765",
+    "testKeyword": "星海",
+    "updateUrl": "",
+    "request": {
+      "headers": {"User-Agent": "ShuWu/1.0"},
+      "timeout": 8,
+      "retries": 2,
+      "delay": 0.05,
+      "encoding": "auto"
+    },
+    "search": {
+      "url": "/html/search?q={{key|url}}&page={{page}}",
+      "method": "GET",
+      "body": "",
+      "list": "@css:ul.book-list > li.book-item",
+      "fields": {
+        "name": "@css:h3 a@text##^《(.*)》$##$1",
+        "author": "@css:p.author@text##^作者[:：]\\s*##",
+        "bookUrl": "@css:h3 a@href",
+        "coverUrl": "@css:img.cover@src",
+        "intro": "@css:p.intro@text",
+        "latest": "@css:span.latest@text##^最新[:：]\\s*##"
+      }
+    },
+    "detail": {
+      "url": "{{bookUrl}}",
+      "fields": {
+        "name": "@css:h1#book-name@text##^《(.*)》$##$1",
+        "author": "@css:span.author@text##^作者[:：]\\s*##",
+        "coverUrl": "@css:img.cover@src",
+        "intro": "@css:div.intro@text",
+        "status": "@css:ul.info li.status@text##^状态[:：]\\s*##",
+        "wordCount": "@css:ul.info li.words@text##^字数[:：]\\s*##",
+        "lastChapter": "@css:ul.info li.latest@text##^最新[:：]\\s*##",
+        "tocUrl": "@css:a.toc-link@href"
+      }
+    },
+    "toc": {
+      "url": "{{tocUrl}}",
+      "list": "@css:#list dd a",
+      "fields": {
+        "title": "@text",
+        "url": "@href"
+      }
+    },
+    "content": {
+      "url": "{{chapterUrl}}",
+      "content": "@css:div#content"
+    }
+  }
+]

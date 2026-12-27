@@ -1,0 +1,5 @@
+httpx>=0.27
+lxml>=4.9
+pillow>=9.0
+# 可选：响应编码自动识别（缺失时会退化为 utf-8 / gb18030 尝试）
+charset-normalizer>=3.0

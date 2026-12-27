@@ -1,0 +1,37 @@
+[
+  {
+    "bookSourceComment": "Legado（阅读）格式示例：导入后会自动转换为本应用书源。可把 bookSourceUrl 与各规则替换成真实站点结构。",
+    "bookSourceGroup": "示例,转化演示",
+    "bookSourceName": "Legado 示例 · 本地演示 HTML 站",
+    "bookSourceUrl": "http://127.0.0.1:8765",
+    "bookSourceVersion": 3,
+    "enabled": true,
+    "searchUrl": "/html/search?q={{searchKey}}&page={{page}}",
+    "ruleSearch": {
+      "author": "class.author@text##^作者[:：]\\s*##",
+      "bookList": "class.book-list@tag.li.book-item",
+      "bookUrl": "tag.h3@tag.a@href",
+      "coverUrl": "tag.img.cover@src",
+      "intro": "class.intro@text",
+      "lastChapter": "class.latest@text##^最新[:：]\\s*##",
+      "name": "tag.h3@tag.a@text##^《(.*)》$##$1"
+    },
+    "ruleBookInfo": {
+      "author": "class.author@text##^作者[:：]\\s*##",
+      "coverUrl": "tag.img.cover@src",
+      "intro": "class.intro@text",
+      "lastChapter": "class.latest@text##^最新[:：]\\s*##",
+      "name": "id.book-name@text##^《(.*)》$##$1",
+      "tocUrl": "class.toc-link@href",
+      "wordCount": "class.words@text##^字数[:：]\\s*##"
+    },
+    "ruleContent": {
+      "content": "id.content@html"
+    },
+    "ruleToc": {
+      "chapterList": "id.list@tag.dd@tag.a",
+      "chapterName": "text",
+      "chapterUrl": "href"
+    }
+  }
+]
